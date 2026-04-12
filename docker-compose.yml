@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  edupage:
+    build: .
+    container_name: edupage-app
+    ports:
+      - "8080:80"
+    volumes:
+      - ./api.php:/var/www/html/api.php
+      - ./index.html:/var/www/html/index.html
+      - ./style.css:/var/www/html/style.css
+      - ./app.js:/var/www/html/app.js
+      - edupage-data:/var/www/html/data
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Budapest
+    networks:
+      - academy_net
+
+volumes:
+  edupage-data:
+    driver: local
+
+networks:
+  academy_net:
+    driver: bridge

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edupage - Modern</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loginScreen" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>📚 Edupage</h1>
+                <p>Modern Iskolai Rendszer</p>
+            </div>
+            <div class="demo-info">
+                <strong>Demo:</strong>
+                <p>Diák: kovacs_janos / password</p>
+                <p>Tanár: toth_maria / password</p>
+                <p>Igazgató: admin / admin</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Felhasználónév</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Jelszó</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn-primary">Bejelentkezés</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="appContainer" class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h2>📚 Edupage</h2></div>
+            <div class="sidebar-user">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar"></div>
+                    <div class="user-details">
+                        <h3 id="userName"></h3>
+                        <span id="userBadge" class="user-badge"></span>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" id="sidebarNav"></nav>
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="btn-secondary" style="width: 100%;">Kijelentkezés</button>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div id="pageContent"></div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
