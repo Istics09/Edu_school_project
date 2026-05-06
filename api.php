@@ -137,13 +137,14 @@ class DB {
         if ($cnt > 0) return;
 
         $users = [
-            ['kovacs_janos', 'password', 'Kovács János',    'student',   '9.A',  null,           'kovacs.janos@iskola.hu'],
-            ['nagy_anna',    'password', 'Nagy Anna',       'student',   '9.A',  null,           'nagy.anna@iskola.hu'],
-            ['szabo_peter',  'password', 'Szabó Péter',     'student',   '10.B', null,           'szabo.peter@iskola.hu'],
-            ['kiss_bela',    'password', 'Kiss Béla',       'student',   '10.B', null,           'kiss.bela@iskola.hu'],
-            ['toth_maria',   'password', 'Tóth Mária',      'teacher',   null,   'Matematika',   'toth.maria@iskola.hu'],
-            ['kiss_peter',   'password', 'Kiss Péter',      'teacher',   null,   'Magyar',       'kiss.peter@iskola.hu'],
-            ['admin',     'admin',    'Horváth Igazgató','principal', null,   null,           'igazgato@iskola.hu'],
+            // username       password      name               role       class     subject              email
+            ['kovacs_janos', 'password', 'Kovács János',     'student',   '9.A',  null,           'kovacs.janos@iskola.hu'],
+            ['nagy_anna',    'password', 'Nagy Anna',        'student',   '9.A',  null,           'nagy.anna@iskola.hu'],
+            ['szabo_peter',  'password', 'Szabó Péter',      'student',   '10.B', null,           'szabo.peter@iskola.hu'],
+            ['kiss_bela',    'password', 'Kiss Béla',        'student',   '10.B', null,           'kiss.bela@iskola.hu'],
+            ['toth_maria',   'password', 'Tóth Mária',       'teacher',    null,  'Matematika',   'toth.maria@iskola.hu'],
+            ['kiss_peter',   'password', 'Kiss Péter',       'teacher',    null,  'Magyar',       'kiss.peter@iskola.hu'],
+            ['admin',        'admin',    'Horváth Igazgató', 'principal',  null,  null,           'igazgato@iskola.hu'],
         ];
         $ins = $db->prepare("INSERT INTO users (username,password,name,role,class,subject,email) VALUES (?,?,?,?,?,?,?)");
         foreach ($users as $u) {

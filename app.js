@@ -486,7 +486,7 @@ async function openAddAbsenceModal() {
     });
 }
 
-// ── MESSAGES ─────────────────────────────────────────────────────────────────
+//MESSAGES
 
 async function loadMessages(container) {
     const data = await apiFetch('messages');
@@ -558,7 +558,7 @@ async function openNewMessageModal() {
 async function openConversation(otherId, otherName) {
     const otherIdInt = parseInt(otherId, 10);
     // Mark as read
-    await postFetch('mark-message-read', { message_id: 0 }); // server ignores 0 but triggers read logic
+    await postFetch('mark-message-read', { message_id: 0 }); 
 
     const data = await apiFetch('messages');
     const conv = data.messages.filter(m =>
@@ -607,11 +607,11 @@ async function openConversation(otherId, otherName) {
             content
         });
         closeModal('convModal');
-        openConversation(otherIdInt, otherName); // reopen with new message
+        openConversation(otherIdInt, otherName); 
     });
 }
 
-// ── ANNOUNCEMENTS ────────────────────────────────────────────────────────────
+//ANNOUNCEMENTS 
 
 async function loadAnnouncements(container) {
     const data = await apiFetch('announcements');
@@ -686,8 +686,7 @@ async function deleteAnn(id) {
     if (res.success) { loadPage('announcements'); notify('Közlemény törölve.'); }
 }
 
-// ── ROOMS ────────────────────────────────────────────────────────────────────
-
+//ROOMS
 async function loadRooms(container) {
     const data = await apiFetch('rooms');
     let html = `<div class="page-header"><h1>🏫 Termek</h1><p>Termek és kapacitások</p>
@@ -1255,7 +1254,7 @@ async function openEventModal() {
                 <div style="display:flex;flex-wrap:wrap;gap:8px" id="classChecks">
                   ${classes.map(c=>`
                     <label style="display:flex;align-items:center;gap:4px;font-weight:400;cursor:pointer">
-                      <input type="checkbox" value="${c.name}" style="width:auto;padding:0"> ${c.name} (${c.count} fő)
+                      <input type="checkbox" value="${c.class}" style="width:auto;padding:0"> ${c.class} (${c.count} fő)
                     </label>`).join('')}
                 </div>
               </div>
@@ -1371,7 +1370,7 @@ async function openUploadModal() {
                 <div style="display:flex;flex-wrap:wrap;gap:8px" id="docClsChecks">
                   ${classes.map(c=>`
                     <label style="display:flex;align-items:center;gap:4px;font-weight:400;cursor:pointer">
-                      <input type="checkbox" value="${c.name}" style="width:auto;padding:0"> ${c.name}
+                      <input type="checkbox" value="${c.class}" style="width:auto;padding:0"> ${c.class}
                     </label>`).join('')}
                 </div>
               </div>
